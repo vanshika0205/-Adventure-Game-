@@ -1,0 +1,364 @@
+PRIMITIVE GAME DOCUMENTATION
+===========================
+
+1. OVERVIEW
+-----------
+The Primitive Game is a turn-based combat game that uses primitive data structures and types. The game features a player character fighting against different types of monsters, with both entities having health points and positions on a linear battlefield. The game includes user management, score tracking, and save/load functionality.
+
+2. DIRECTORY STRUCTURE
+--------------------
+game/
+├── model/
+│   ├── PrimitiveIntList.java
+│   ├── PrimitiveIntStack.java
+│   ├── PrimitiveIntQueue.java
+│   ├── GameAction.java
+│   ├── GameController.java
+│   └── Player.java
+├── util/
+│   ├── FileManager.java
+│   └── UserManager.java
+├── data/
+│   ├── users.txt
+│   └── scores.txt
+├── saves/
+│   ├── game_state.txt
+│   └── action_history.txt
+├── GameMain.java
+└── game_documentation.txt
+
+3. PRIMITIVE DATA STRUCTURES
+--------------------------
+a) PrimitiveIntList:
+   - Implementation: Linked list using Node class
+   - Usage: Stores valid positions for special attacks (0-9)
+   - Key Functions:
+     * add(int element): Adds element to end
+     * remove(int index): Removes element at index
+     * get(int index): Returns element at index
+     * contains(int element): Checks if element exists
+     * size(): Returns current size
+     * isEmpty(): Checks if list is empty
+     * clear(): Removes all elements
+
+b) PrimitiveIntStack:
+   - Implementation: Linked list using Node class
+   - Usage: Stores player's move history for backtracking
+   - Key Functions:
+     * push(int element): Adds element to top
+     * pop(): Removes and returns top element
+     * peek(): Returns top element without removal
+     * isEmpty(): Checks if stack is empty
+     * size(): Returns current size
+     * clear(): Removes all elements
+
+c) PrimitiveIntQueue:
+   - Implementation: Linked list using Node class
+   - Usage: Stores action history for game replay
+   - Key Functions:
+     * enqueue(int element): Adds element to rear
+     * dequeue(): Removes and returns front element
+     * peek(): Returns front element without removal
+     * isEmpty(): Checks if queue is empty
+     * size(): Returns current size
+     * clear(): Removes all elements
+
+4. GAME STRUCTURE
+----------------
+The game consists of several key components:
+
+a) Data Structures:
+   - PrimitiveIntList: Stores valid positions for special attacks
+   - PrimitiveIntStack: Tracks player's move history
+   - PrimitiveIntQueue: Records action sequence for replay
+
+b) Core Classes:
+   - GameAction: Represents player actions (move, attack, defend, special)
+   - GameController: Manages game state and logic
+   - GameMain: Handles user input and game flow
+   - Player: Manages player statistics and progress
+   - FileManager: Handles game state saving and loading
+   - UserManager: Manages user accounts and scores
+
+5. GAME MECHANICS
+----------------
+a) Battlefield:
+   - Linear battlefield with positions 1-10
+   - Player starts at position 1
+   - Enemy starts at position 10
+   - Even positions (2,4,6,8,10) provide healing bonus
+
+b) Health System:
+   - Player starts with 100 HP
+   - Enemies have varying health based on type
+   - Health can be restored through:
+     * Defending (15 HP)
+     * Moving to even positions (8 HP)
+     * Monster-specific healing abilities
+
+c) Combat Actions:
+   1. Move (m <position>):
+      - Move to any position 1-10
+      - Even positions heal 8 HP
+      - Cannot move through enemy
+
+   2. Attack (a):
+      - Deals 20 base damage
+      - Requires being within 1 position
+      - Modified by monster type and defense
+
+   3. Defend (d):
+      - Heals 15 HP
+      - Provides defense bonus for one turn
+      - Only action available during special attacks
+
+   4. Special Attack (s):
+      - Deals 35 base damage
+      - Works within 2 positions
+      - Limited to 2 uses per game
+      - Forces defend-only state after use
+      - Modified by monster type
+
+4. MONSTER TYPES
+--------------
+a) Ancient Dragon:
+   - Health: 160 HP
+   - Special: Fire Breath
+     * 40 damage
+     * 2-turn cooldown
+     * Forces defend-only state
+   - Weak to special attacks (1.3x damage)
+   - Can attack from 2 positions away
+   - Enhanced damage in all states
+   - 2 special attacks per game
+
+b) Goblin Chief:
+   - Health: 90 HP
+   - Special: Quick Strike
+     * 30 damage
+     * 2-turn cooldown
+     * Forces defend-only state
+   - Moves faster (2 positions per turn)
+   - Standard attacks (no penalties)
+   - Improved healing in defensive state
+   - 2 special attacks per game
+
+c) Skeleton Lord:
+   - Health: 110 HP
+   - Special: Life Drain
+     * 35 damage
+     * Heals 15 HP
+     * 2-turn cooldown
+     * Forces defend-only state
+   - Takes 10% less damage from normal attacks
+   - Standard movement
+   - Moderate healing in defensive state
+   - 2 special attacks per game
+
+5. MONSTER STATES
+---------------
+a) Normal (0):
+   - Standard behavior
+   - Balanced movement and attacks
+   - No special modifiers
+
+b) Aggressive (1):
+   - Triggered at < 60% health
+   - Enhanced damage
+   - Faster movement
+   - More likely to use special attacks
+
+c) Defensive (2):
+   - Triggered at < 20% health
+   - Increased healing
+   - Cautious movement
+   - Prioritizes survival
+
+6. GAME STATE
+------------
+The game state includes:
+- Player and enemy health/position
+- Current monster type and state
+- Special attack availability
+- Move history (last position)
+- Valid special attack positions
+- Action history
+- Distance between player and enemy
+- Monster special ability cooldown
+
+7. SAVE/LOAD SYSTEM
+-----------------
+a) Game State:
+   - Player and enemy health
+   - Current positions
+   - Game over status
+   - Enemy state and type
+   - Special attack counts
+   - Monster cooldown
+   - Action history
+
+b) Save Features:
+   - Automatic save on quit
+   - Manual save during game
+   - Final state save option
+   - Action history tracking
+
+8. SCORING SYSTEM
+---------------
+- Base score = Remaining health × 10
+- High score tracking per user
+- Score multipliers for:
+  * Low health victories
+  * No special attack usage
+  * Quick victories
+
+9. USER MANAGEMENT
+----------------
+a) Features:
+   - User registration
+   - Login system
+   - High score tracking
+   - Game state persistence
+   - Action history
+
+b) Security:
+   - Password protection
+   - Save file ownership
+   - User-specific data
+
+10. COMMANDS
+----------
+- m <position> - Move to position (1-10)
+- a - Attack
+- d - Defend
+- s - Special attack
+- save - Save current game
+- help - Show help message
+- q - Quit game
+
+11. FUTURE IMPROVEMENTS
+---------------------
+- Move history replay feature
+- Position-based special attacks
+- Monster-specific valid positions
+- Enhanced save/load system
+- Statistics tracking
+- Achievement system
+- Multiple save slots
+- Battle replay system
+
+12. ENEMY AI IMPLEMENTATION
+-------------------------
+a) Monster States:
+   - Normal (0): Standard behavior
+   - Aggressive (1): Enhanced attacks and movement
+   - Defensive (2): Healing and cautious movement
+
+b) Monster-Specific Behavior:
+   1. Ancient Dragon:
+      - Fire Breath: 50 damage, 3-turn cooldown
+      - Stronger normal attacks (+10 damage)
+      - Can attack from range 2
+      - Enhanced healing in defensive state
+
+   2. Goblin Chief:
+      - Quick Strike: 35 damage, 2-turn cooldown
+      - Faster movement (2-3 positions)
+      - Standard damage (no penalties)
+      - Improved healing in defensive state
+
+   3. Skeleton Lord:
+      - Life Drain: 40 damage + 20 healing, 3-turn cooldown
+      - 20% damage reduction from normal attacks
+      - Enhanced damage in all states
+      - Standard movement speed
+
+13. HOW TO PLAY
+--------------
+1. Compile the game:
+   javac model/*.java util/*.java GameMain.java
+
+2. Run the game:
+   java GameMain
+
+3. Main Menu Options:
+   - Login: Access existing account
+   - Register: Create new account
+   - View High Scores: See top players
+   - Exit: Quit game
+
+4. Game Flow:
+   - Enter commands when prompted
+   - Each turn consists of:
+     * Player action
+     * Enemy response
+   - Game continues until health reaches 0
+
+14. STRATEGY TIPS
+---------------
+1. Monster-Specific Strategy:
+   - Dragon: Use special attacks early, maintain distance
+   - Goblin: Close distance quickly, use normal attacks
+   - Skeleton: Focus on special attacks, watch healing
+
+2. Position Management:
+   - Stay within attack range (1 position) for regular attacks
+   - Maintain 2 positions distance for special attacks
+   - Use movement to control engagement distance
+   - Plan movement to utilize even positions for healing
+   - Consider position parity when planning attacks
+
+3. Health Management:
+   - Use defend when health is low
+   - Balance between attacking and healing
+   - Watch enemy position to avoid unnecessary damage
+   - Move to even positions for passive healing
+   - Combine position healing with defend for maximum recovery
+
+4. Special Ability Usage:
+   - Track monster cooldowns
+   - Time special attacks for maximum effect
+   - Use defend when monster special is ready
+   - Plan ahead when using special attack (you'll be limited to defense)
+   - Consider using special attack when:
+     * Enemy is at low health
+     * You have enough health to survive defense-only phase
+     * You can reach even positions for healing
+     * Monster's special ability is on cooldown
+
+5. Position-Based Healing Strategy:
+   - Even positions (0,2,4,6,8) provide 5 health when moved to
+   - Plan routes that maximize time on even positions
+   - Use even positions as safe zones for recovery
+   - Consider position parity when engaging enemies
+   - Combine position healing with defend for efficient recovery
+
+15. TROUBLESHOOTING
+-----------------
+Common Issues:
+1. Invalid position input:
+   - Ensure position is between 0 and 9
+   - Use only numbers for position
+
+2. Command not recognized:
+   - Use lowercase commands
+   - Follow exact command format
+   - Check for extra spaces
+
+3. Save/Load Issues:
+   - Check data/ and saves/ directory permissions
+   - Ensure proper file access rights
+   - Verify file integrity
+
+4. User Account Issues:
+   - Check username/password format
+   - Verify account exists
+   - Ensure proper file permissions
+
+16. FUTURE IMPROVEMENTS
+---------------------
+- Additional monster types
+- More complex battle mechanics
+- Enhanced AI behavior
+- Multiplayer support
+- Visual interface 

@@ -1,0 +1,13 @@
+=== Game State ===
+Username: vib
+Player Health: 0
+Enemy Health: 30
+Player Position: 9
+Enemy Position: 10
+Game Over: true
+Enemy State: 1
+Enemy Type: 0
+Player Special Attacks Used: 2
+Enemy Special Attacks Used: 1
+Monster Special Cooldown: 1
+================

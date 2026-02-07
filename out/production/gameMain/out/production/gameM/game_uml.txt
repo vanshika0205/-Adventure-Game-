@@ -1,0 +1,134 @@
+@startuml Primitive Game
+
+' Style settings
+skinparam classAttributeIconSize 0
+skinparam class {
+    BackgroundColor White
+    ArrowColor Black
+    BorderColor Black
+}
+
+' Main Classes
+class GameMain {
+    - userManager: UserManager
+    - currentUser: String
+    + main(args: String[]): void
+    - login(scanner: Scanner): boolean
+    - register(scanner: Scanner): boolean
+    - displayHighScores(): void
+    - startGame(scanner: Scanner): void
+    - selectMonster(scanner: Scanner): GameController
+    - displayHelp(): void
+}
+
+class GameController {
+    - MAX_HEALTH: int
+    - MAX_POSITION: int
+    - ATTACK_DAMAGE: int
+    - SPECIAL_DAMAGE: int
+    - ENEMY_DAMAGE: int
+    - DEFEND_HEAL: int
+    - playerHealth: int
+    - playerPosition: int
+    - enemyHealth: int
+    - enemyPosition: int
+    - actionQueue: PrimitiveIntQueue
+    - gameOver: boolean
+    - enemyState: int
+    - monsterType: int
+    - monsterName: String
+    - monsterSpecialCooldown: int
+    - playerDefenseBonus: int
+    + processAction(action: GameAction): void
+    + getGameState(): String
+    + isGameOver(): boolean
+    + setMonsterType(type: int): void
+}
+
+class Player {
+    - username: String
+    - highScore: int
+    - gamesPlayed: int
+    - wins: int
+    - losses: int
+    + getUsername(): String
+    + getHighScore(): int
+    + incrementWins(): void
+    + incrementLosses(): void
+}
+
+class GameAction {
+    - type: int
+    - target: int
+    + getType(): int
+    + getTarget(): int
+}
+
+class UserManager {
+    - usernames: String[]
+    - passwords: String[]
+    - scores: int[]
+    + registerUser(username: String, password: String): boolean
+    + authenticateUser(username: String, password: String): boolean
+    + updateScore(username: String, score: int): void
+    + displayHighScores(): void
+}
+
+class FileManager {
+    - DATA_DIR: String
+    - SAVES_DIR: String
+    + saveGame(game: GameController, player: Player): void
+    + loadGame(): GameController
+    + saveActionHistory(queue: PrimitiveIntQueue): void
+    + hasSavedGame(): boolean
+}
+
+' Primitive Data Structures
+class PrimitiveIntQueue {
+    - elements: int[]
+    - front: int
+    - rear: int
+    - size: int
+    + enqueue(element: int): void
+    + dequeue(): int
+    + peek(): int
+    + isEmpty(): boolean
+    + size(): int
+}
+
+class PrimitiveIntStack {
+    - elements: int[]
+    - top: int
+    + push(element: int): void
+    + pop(): int
+    + peek(): int
+    + isEmpty(): boolean
+    + size(): int
+}
+
+class PrimitiveIntList {
+    - elements: int[]
+    - size: int
+    + add(element: int): void
+    + remove(index: int): void
+    + get(index: int): int
+    + contains(element: int): boolean
+    + size(): int
+    + isEmpty(): boolean
+}
+
+' Relationships
+GameMain --> UserManager: uses
+GameMain --> GameController: creates
+GameMain --> FileManager: uses
+GameMain --> Player: creates
+
+GameController --> GameAction: processes
+GameController --> PrimitiveIntQueue: uses
+
+UserManager --> FileManager: uses
+FileManager --> GameController: saves/loads
+FileManager --> Player: saves/loads
+FileManager --> PrimitiveIntQueue: saves/loads
+
+@enduml 

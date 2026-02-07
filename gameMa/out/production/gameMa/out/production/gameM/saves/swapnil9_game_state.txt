@@ -1,0 +1,13 @@
+=== Game State ===
+Username: swapnil9
+Player Health: 100
+Enemy Health: 110
+Player Position: 10
+Enemy Position: 9
+Game Over: false
+Enemy State: 0
+Enemy Type: 2
+Player Special Attacks Used: 1
+Enemy Special Attacks Used: 0
+Monster Special Cooldown: 0
+================

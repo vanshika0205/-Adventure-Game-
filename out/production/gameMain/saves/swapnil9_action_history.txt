@@ -1,0 +1,7 @@
+=== Action History ===
+Username: swapnil9
+Total Actions: 1
+
+Action Sequence:
+1. MOVE
+====================

@@ -1,0 +1,13 @@
+=== Action History ===
+Username: vib
+Total Actions: 7
+
+Action Sequence:
+1. MOVE
+2. ATTACK
+3. SPECIAL ATTACK
+4. ATTACK
+5. ATTACK
+6. SPECIAL ATTACK
+7. ATTACK
+====================
